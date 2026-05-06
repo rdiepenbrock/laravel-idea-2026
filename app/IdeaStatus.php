@@ -16,4 +16,10 @@ enum IdeaStatus: string
             self::COMPLETED => 'Completed',
         };
     }
+
+    public static function values()
+    {
+        return array_map(fn($status) => $status->value, static::cases());
+    }
+
 }
