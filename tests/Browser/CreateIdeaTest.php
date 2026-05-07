@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Idea;
 use App\Models\User;
 
 it('can create a new idea', function () {
@@ -15,13 +14,16 @@ it('can create a new idea', function () {
         ->click('@add-link-button')
         ->fill('@new-link-input', 'https://laravel.com')
         ->click('@add-link-button')
+        ->fill('@new-step-input', 'new step')
+        ->click('@add-step-button')
         ->click('Create')
         ->assertPathIs('/ideas');
 
-    expect($user->ideas()->first())->toMatchArray([
+    expect($idea = $user->ideas()->first())->toMatchArray([
         'title' => 'Test Idea',
         'status' => 'completed',
         'description' => 'This is a test idea',
         'links' => ['https://laracasts.com', 'https://laravel.com'],
-    ]);
+    ])->and($idea->steps)->toHaveCount(1);
+
 });
