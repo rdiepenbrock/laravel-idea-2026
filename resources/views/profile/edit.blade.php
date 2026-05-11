@@ -1,0 +1,14 @@
+<x-layout>
+    <x-form title="Update your profile" description="Update your profile.">
+        <form method="POST" action="/profile" class="mt-10 space-y-4">
+            @csrf
+            @method('PATCH')
+
+            <x-form.field name="name" label="Name" :value="$user->name" />
+            <x-form.field name="email" label="Email" type="email" :value="$user->email" />
+            <x-form.field name="password" label="New Password" type="password" />
+
+            <button data-test="update-profile-button" type="submit" class="btn mt-2 h-10">Update</button>
+        </form>
+    </x-form>
+</x-layout>

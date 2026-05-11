@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -27,7 +29,7 @@ class SessionsController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/')->with('success', 'Welcome back!');
+        return redirect()->intended(route('idea.index'))->with('success', 'Welcome back!');
     }
 
     public function destroy(Request $request)

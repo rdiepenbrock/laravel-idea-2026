@@ -25,5 +25,4 @@ it('can create a new idea', function () {
         'description' => 'This is a test idea',
         'links' => ['https://laracasts.com', 'https://laravel.com'],
     ])->and($idea->steps)->toHaveCount(1);
-
 });

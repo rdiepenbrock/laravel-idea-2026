@@ -7,7 +7,12 @@
             </a>
 
             <div class="gap-x-3 flex items-center">
-                <button class="btn btn-outlined">Edit Idea</button>
+                <button x-data
+                        data-test="edit-idea-button"
+                        class="btn btn-outlined"
+                        @click="$dispatch('open-modal', 'edit-idea')"
+                >Edit Idea</button>
+
                 <form method="POST" action="{{ route('idea.destroy', $idea) }}">
                     @csrf
                     @method('DELETE')
@@ -22,6 +27,7 @@
                     <img src="{{ asset('storage/'.$idea->image_path) }}" alt="" class="w-full h-auto object-cover">
                 </div>
             @endif
+
             <h1 class="font-bold text-4x1">{{ $idea->title }}</h1>
 
             <div class="mt-3 flex gap-x-3 items-center">
@@ -30,9 +36,11 @@
                 <div class="text-muted-foreground text-sm">{{ $idea->created_at->diffForHumans() }}</div>
             </div>
 
-            <x-card class="mt-6">
-                <div class="text-foreground max-w-none cursor-pointer">{{ $idea->description }}</div>
-            </x-card>
+            @if ($idea->description)
+                <x-card class="mt-6">
+                    <div class="text-foreground max-w-none cursor-pointer">{{ $idea->description }}</div>
+                </x-card>
+            @endif
 
             @if ($idea->steps->count())
                 <div>
@@ -75,5 +83,7 @@
             </div>
             @endif
         </div>
+
+        <x-idea.modal :idea="$idea" />
     </div>
 </x-layout>

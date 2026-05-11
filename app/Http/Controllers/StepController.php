@@ -1,10 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Models\Step;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class StepController extends Controller
 {

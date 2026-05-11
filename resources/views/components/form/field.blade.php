@@ -1,4 +1,4 @@
-@props(['name', 'label' => false, 'type' => 'text'])
+@props(['name', 'label' => false, 'type' => 'text', 'value' => null])
 
 <div class="space-y-2">
     @if($label)
@@ -11,14 +11,14 @@
             id="{{ $name }}"
             class="textarea" rows="3"
             {{ $attributes }}
-        >{{ old($name) }}</textarea>
+        >{{ old($name, $value) }}</textarea>
     @else
         <input
             type="{{ $type }}"
             id="{{ $name }}"
             name="{{ $name }}"
             class="input"
-            value="{{ old($name) }}"
+            value="{{ old($name, $value) }}"
             {{ $attributes }}
         >
    @endif
